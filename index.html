@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Journey - Your Journal App</title>
+    <link rel="stylesheet" href="styles.css"/>
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+
+<div id="app">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar-collapsed">
+        <div class="sidebar-header">
+            <div class="sidebar-header-left">
+                <button id="sidebarToggle" class="icon-btn mobile-only" title="Toggle Sidebar">
+                    <i data-feather="menu"></i>
+                </button>
+                <h1 class="app-title">Journey</h1>
+            </div>
+            <button id="newTemplateBtn" class="icon-btn" title="New Template">
+                <i data-feather="plus"></i>
+            </button>
+        </div>
+        <div class="sidebar-content">
+            <h3 class="sidebar-section-title">Entries</h3>
+            <ul id="templateList"></ul>
+        </div>
+    </aside>
+
+    <main id="main">
+        <div id="topbar">
+            <div class="topbar-left">
+                <button id="mobileMenuBtn" class="icon-btn mobile-only" title="Open Menu">
+                    <i data-feather="menu"></i>
+                </button>
+                <h2 id="activeTemplateName">Select a journey</h2>
+                <div class="mode-toggle">
+                    <button id="contentModeBtn" class="mode-btn active">
+                        <i data-feather="edit-3"></i>
+                        <span>Content</span>
+                    </button>
+                    <button id="templateModeBtn" class="mode-btn">
+                        <i data-feather="layout"></i>
+                        <span>Template</span>
+                    </button>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div id="saveIndicator" class="save-indicator">
+                    <i data-feather="check-circle"></i>
+                    <span>Saved</span>
+                </div>
+                <button id="deleteTemplateBtn" class="btn-danger" title="Delete Template">
+                    <i data-feather="trash-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="dateScroller" class="date-scroller">
+            <button id="datePrevBtn" class="date-nav-btn">
+                <i data-feather="chevron-left"></i>
+            </button>
+            <div id="dateList" class="date-list"></div>
+            <button id="dateNextBtn" class="date-nav-btn">
+                <i data-feather="chevron-right"></i>
+            </button>
+        </div>
+
+        <div id="page" class="page-content">
+            <div id="pageTitle" class="page-title">
+                <h1 id="pageTitleText" contenteditable="true"></h1>
+            </div>
+        </div>
+        
+        <!-- Slash Command Menu -->
+        <div id="slashMenu" class="slash-menu" style="display: none;">
+            <div class="slash-menu-item" data-type="heading">
+                <i data-feather="type"></i>
+                <div>
+                    <div class="menu-item-title">Heading</div>
+                    <div class="menu-item-desc">Large section heading</div>
+                </div>
+            </div>
+            <div class="slash-menu-item" data-type="text">
+                <i data-feather="align-left"></i>
+                <div>
+                    <div class="menu-item-title">Text</div>
+                    <div class="menu-item-desc">Plain text paragraph</div>
+                </div>
+            </div>
+            <div class="slash-menu-item" data-type="bullet">
+                <i data-feather="list"></i>
+                <div>
+                    <div class="menu-item-title">Bullet List</div>
+                    <div class="menu-item-desc">Create a bulleted list</div>
+                </div>
+            </div>
+            <div class="slash-menu-item" data-type="todo">
+                <i data-feather="check-square"></i>
+                <div>
+                    <div class="menu-item-title">To-Do</div>
+                    <div class="menu-item-desc">Track tasks with checkboxes</div>
+                </div>
+            </div>
+            <div class="slash-menu-item" data-type="table">
+                <i data-feather="grid"></i>
+                <div>
+                    <div class="menu-item-title">Table</div>
+                    <div class="menu-item-desc">Add a table</div>
+                </div>
+            </div>
+            <div class="slash-menu-item" data-type="flex-row">
+                <i data-feather="columns"></i>
+                <div>
+                    <div class="menu-item-title">Columns</div>
+                    <div class="menu-item-desc">Place blocks side by side</div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- Modal for renaming template -->
+<div id="renameModal" class="modal">
+    <div class="modal-content">
+        <h3>Rename Template</h3>
+        <input type="text" id="renameInput" placeholder="Template name"/>
+        <div class="modal-actions">
+            <button id="renameCancel" class="btn-secondary">Cancel</button>
+            <button id="renameConfirm" class="btn-primary">Rename</button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1228 @@
+/* ---------------- Reset & Base ---------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #e0e7ff;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --bg-main: #f8fafc;
+    --bg-secondary: #ffffff;
+    --border: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+#app {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ---------------- Sidebar ---------------- */
+#sidebar {
+    width: 280px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mobile-only {
+    display: none;
+}
+
+.app-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+.sidebar-section-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+#templateList {
+    list-style: none;
+}
+
+.template-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.template-item:hover {
+    background: var(--primary-light);
+}
+
+.template-item.active {
+    background: var(--primary);
+    color: white;
+}
+
+.template-item.active .template-actions button {
+    color: white;
+}
+
+.template-name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.template-actions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.template-item:hover .template-actions {
+    opacity: 1;
+}
+
+/* ---------------- Main Content ---------------- */
+#main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#topbar {
+    padding: 20px 24px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#activeTemplateName {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.mode-toggle {
+    display: flex;
+    background: var(--bg-main);
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.mode-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+}
+
+.mode-btn:hover {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+}
+
+.mode-btn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.mode-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ---------------- Date Scroller ---------------- */
+.date-scroller {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.date-nav-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.date-nav-btn:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.date-nav-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.date-list {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 4px 0;
+    flex: 1;
+}
+
+.date-list::-webkit-scrollbar {
+    height: 4px;
+}
+
+.date-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 70px;
+    padding: 12px 8px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--bg-secondary);
+    flex-shrink: 0;
+}
+
+.date-item:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.date-item.selected {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.date-item.today {
+    border-color: var(--primary);
+    font-weight: 600;
+}
+
+.date-day {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.date-name {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+
+.date-month {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-top: 2px;
+}
+
+/* ---------------- Save Indicator ---------------- */
+.save-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.save-indicator svg {
+    width: 16px;
+    height: 16px;
+}
+
+.save-indicator.saved {
+    color: #10b981;
+    background: #d1fae5;
+}
+
+.save-indicator.saving {
+    color: #f59e0b;
+    background: #fef3c7;
+}
+
+.save-indicator.saving svg {
+    animation: spin 1s linear infinite;
+}
+
+.save-indicator.error {
+    color: var(--danger);
+    background: var(--danger-light);
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------------- Page Content ---------------- */
+.page-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px 80px;
+    background: var(--bg-secondary);
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.page-title {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.page-title h1 {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--text-primary);
+    outline: none;
+    line-height: 1.2;
+}
+
+.page-title h1[contenteditable="true"] {
+    cursor: text;
+}
+
+.page-title h1[contenteditable="true"]:focus {
+    color: var(--primary);
+}
+
+.page-title h1[contenteditable="false"] {
+    cursor: default;
+}
+
+.page-title h1:empty:before {
+    content: "Untitled";
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+.empty-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.empty-placeholder svg {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-placeholder p {
+    font-size: 16px;
+}
+
+/* ---------------- Blocks ---------------- */
+.block {
+    position: relative;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 8px 16px;
+    margin-bottom: 2px;
+    transition: all 0.2s;
+}
+
+.block:hover {
+    background: var(--bg-secondary);
+    border-color: var(--primary-light);
+}
+
+.block.dragging {
+    opacity: 0.5;
+}
+
+.drag-handle {
+    position: absolute;
+    left: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: grab;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.block:hover .drag-handle {
+    opacity: 1;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+.drag-handle svg {
+    width: 14px;
+    height: 14px;
+    color: var(--text-secondary);
+}
+
+.block-delete {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--danger-light);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.2s;
+}
+
+.block:hover .block-delete {
+    opacity: 1;
+}
+
+.block-delete:hover {
+    background: var(--danger);
+}
+
+.block-delete:hover svg {
+    color: white;
+}
+
+.block-delete svg {
+    width: 14px;
+    height: 14px;
+    color: var(--danger);
+}
+
+.block-content {
+    position: relative;
+}
+
+.block-content h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    outline: none;
+    border: none;
+}
+
+.block-content h2:empty:before {
+    content: "Heading";
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+.block-content p {
+    font-size: 16px;
+    color: var(--text-primary);
+    outline: none;
+    min-height: 28px;
+    line-height: 1.7;
+}
+
+.block-content p:empty:before {
+    content: "Type '/' for commands or just start typing...";
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+.block-content ul {
+    padding-left: 24px;
+    outline: none;
+}
+
+.block-content ul li {
+    margin-bottom: 4px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.todo-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.todo-item span {
+    flex: 1;
+    outline: none;
+    font-size: 16px;
+}
+
+.todo-item span:empty:before {
+    content: "To-do item...";
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+/* ---------------- Tables ---------------- */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+}
+
+td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    min-width: 100px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+td:focus {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.table-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.table-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-main);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.table-btn:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.table-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ---------------- Flex Row ---------------- */
+.block.flex-row {
+    padding: 12px;
+}
+
+.flex-row-content {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.flex-row-content .block {
+    flex: 1;
+    min-width: 200px;
+}
+
+.flex-dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+    min-height: 100px;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.flex-dropzone:hover,
+.flex-dropzone.drag-over {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.flex-dropzone svg {
+    width: 24px;
+    height: 24px;
+}
+
+.flex-row-menu {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 180px;
+}
+
+.flex-row-menu button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+    transition: all 0.2s;
+    color: var(--text-primary);
+}
+
+.flex-row-menu button:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.flex-row-menu button svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ---------------- Slash Command Menu ---------------- */
+.slash-menu {
+    position: absolute;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    padding: 8px;
+    min-width: 280px;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.slash-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.slash-menu-item:hover,
+.slash-menu-item.selected {
+    background: var(--primary-light);
+}
+
+.slash-menu-item svg {
+    width: 20px;
+    height: 20px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.slash-menu-item.selected svg,
+.slash-menu-item:hover svg {
+    color: var(--primary);
+}
+
+.menu-item-title {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.menu-item-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+/* ---------------- Sidebar Backdrop (Mobile) ---------------- */
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-backdrop.active {
+    display: block;
+    opacity: 1;
+}
+
+/* ---------------- Buttons ---------------- */
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.icon-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.icon-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.icon-btn-small {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.icon-btn-small:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.icon-btn-small.delete-btn:hover {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.icon-btn-small svg {
+    width: 14px;
+    height: 14px;
+}
+
+.btn-danger {
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--danger);
+    background: var(--danger-light);
+    color: var(--danger);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-danger:hover {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-danger svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-primary {
+    padding: 10px 20px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background: var(--bg-main);
+}
+
+/* ---------------- Input ---------------- */
+input[type="date"],
+input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+input[type="date"]:focus,
+input[type="text"]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+input[type="date"]:disabled {
+    background: var(--bg-main);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+}
+
+/* ---------------- Modal ---------------- */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--bg-secondary);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    min-width: 400px;
+}
+
+.modal-content h3 {
+    margin-bottom: 16px;
+    font-size: 20px;
+}
+
+.modal-content input {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+/* ---------------- Scrollbar ---------------- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 1024px) {
+    #sidebar {
+        width: 240px;
+    }
+    
+    .page-content {
+        padding: 30px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    body.sidebar-open {
+        overflow: hidden;
+    }
+    
+    .date-scroller {
+        padding: 12px 16px;
+    }
+    
+    .date-nav-btn {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+    }
+    
+    .date-item {
+        min-width: 60px;
+        padding: 10px 6px;
+    }
+    
+    .date-day {
+        font-size: 20px;
+    }
+    
+    #sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 280px;
+        height: 100vh;
+        z-index: 1000;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        box-shadow: var(--shadow-lg);
+    }
+    
+    #sidebar:not(.sidebar-collapsed) {
+        transform: translateX(0);
+    }
+    
+    .mobile-only {
+        display: flex;
+    }
+    
+    .sidebar-header {
+        padding: 12px 16px;
+    }
+    
+    .app-title {
+        font-size: 20px;
+    }
+    
+    .sidebar-content {
+        padding: 12px;
+    }
+    
+    #main {
+        width: 100%;
+    }
+    
+    #topbar {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    
+    .topbar-left {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+    }
+    
+    .topbar-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    #activeTemplateName {
+        font-size: 18px;
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .mode-toggle {
+        width: 100%;
+    }
+    
+    .mode-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 10px;
+    }
+    
+    .mode-btn span {
+        display: none;
+    }
+    
+    .page-content {
+        padding: 20px 16px;
+        max-width: 100%;
+    }
+    
+    .page-title {
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+    }
+    
+    .page-title h1 {
+        font-size: 32px;
+    }
+    
+    .block {
+        padding: 12px;
+    }
+    
+    .block-content h2 {
+        font-size: 24px;
+    }
+    
+    .block-content p {
+        font-size: 15px;
+    }
+    
+    .flex-row-content {
+        flex-direction: column;
+    }
+    
+    .flex-row-content .block {
+        width: 100%;
+    }
+    
+    table {
+        font-size: 14px;
+    }
+    
+    td {
+        padding: 8px;
+        min-width: 80px;
+    }
+    
+    .drag-handle {
+        left: 2px;
+    }
+    
+    .slash-menu {
+        min-width: 240px;
+        max-width: calc(100vw - 32px);
+    }
+    
+    .modal-content {
+        min-width: 300px;
+        max-width: calc(100vw - 32px);
+        margin: 16px;
+    }
+    
+    .save-indicator span {
+        display: none;
+    }
+    
+    input[type="date"] {
+        max-width: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar-header {
+        padding: 10px 12px;
+    }
+    
+    .app-title {
+        font-size: 18px;
+    }
+    
+    #topbar {
+        padding: 10px 12px;
+    }
+    
+    #activeTemplateName {
+        font-size: 18px;
+    }
+    
+    .page-content {
+        padding: 16px 12px;
+    }
+    
+    .page-title {
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+    }
+    
+    .page-title h1 {
+        font-size: 28px;
+    }
+    
+    .block {
+        padding: 10px;
+    }
+    
+    .block-content h2 {
+        font-size: 22px;
+    }
+    
+    .block-content p {
+        font-size: 14px;
+    }
+    
+    .mode-btn {
+        padding: 8px;
+    }
+    
+    .mode-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .icon-btn {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .icon-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .btn-danger {
+        padding: 6px 10px;
+    }
+    
+    td {
+        padding: 6px;
+        min-width: 60px;
+    }
+    
+    .table-btn {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+    
+    .slash-menu {
+        min-width: 200px;
+    }
+    
+    .slash-menu-item {
+        padding: 8px 10px;
+    }
+    
+    .menu-item-title {
+        font-size: 13px;
+    }
+    
+    .menu-item-desc {
+        font-size: 11px;
+    }
+}
